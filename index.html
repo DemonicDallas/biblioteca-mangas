@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minha Biblioteca — Mangás e Livros</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>📚 Minha Biblioteca</h1>
+    <p>Gerenciamento da coleção de mangás e livros</p>
+  </header>
+
+  <main>
+    <!-- Área de mensagens de sucesso/erro (preenchida pelo JavaScript) -->
+    <div id="mensagem" class="mensagem oculto" role="alert"></div>
+
+    <!-- ===================== FORMULÁRIO ===================== -->
+    <!-- O mesmo formulário serve para CADASTRAR e para EDITAR.
+         Quando o campo oculto "id" está preenchido, estamos editando. -->
+    <section class="card">
+      <h2 id="tituloFormulario">Cadastrar obra</h2>
+
+      <form id="formLivro" novalidate>
+        <input type="hidden" id="id">
+
+        <div class="grade">
+          <div class="campo">
+            <label for="titulo">Título *</label>
+            <input type="text" id="titulo" maxlength="150" placeholder="Ex.: Berserk">
+            <small class="erro" id="erro-titulo"></small>
+          </div>
+
+          <div class="campo">
+            <label for="autor">Autor(a) *</label>
+            <input type="text" id="autor" maxlength="100" placeholder="Ex.: Kentaro Miura">
+            <small class="erro" id="erro-autor"></small>
+          </div>
+
+          <div class="campo">
+            <label for="tipo">Tipo *</label>
+            <select id="tipo">
+              <option value="Mangá">Mangá</option>
+              <option value="Livro">Livro</option>
+              <option value="HQ">HQ</option>
+              <option value="Light Novel">Light Novel</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="volume">Volume</label>
+            <input type="number" id="volume" min="1" step="1" placeholder="Ex.: 1">
+            <small class="erro" id="erro-volume"></small>
+          </div>
+
+          <div class="campo">
+            <label for="editora">Editora</label>
+            <input type="text" id="editora" maxlength="100" placeholder="Ex.: Panini">
+          </div>
+
+          <div class="campo">
+            <label for="status">Status *</label>
+            <select id="status">
+              <option value="Quero ler">Quero ler</option>
+              <option value="Lendo">Lendo</option>
+              <option value="Lido">Lido</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="nota">Nota (0 a 10)</label>
+            <input type="number" id="nota" min="0" max="10" step="1" placeholder="Opcional">
+            <small class="erro" id="erro-nota"></small>
+          </div>
+        </div>
+
+        <div class="botoes">
+          <button type="submit" id="btnSalvar" class="btn primario">Cadastrar</button>
+          <button type="button" id="btnCancelar" class="btn secundario oculto">Cancelar edição</button>
+          <button type="button" id="btnLimpar" class="btn secundario">Limpar</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===================== LISTAGEM ===================== -->
+    <section class="card">
+      <div class="cabecalho-lista">
+        <h2>Obras cadastradas <span id="contador" class="contador">0</span></h2>
+        <div class="filtros">
+          <input type="search" id="busca" placeholder="Buscar por título ou autor...">
+          <button type="button" id="btnAtualizar" class="btn secundario">↻ Atualizar</button>
+        </div>
+      </div>
+
+      <div class="tabela-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Título</th>
+              <th>Autor(a)</th>
+              <th>Tipo</th>
+              <th>Vol.</th>
+              <th>Editora</th>
+              <th>Status</th>
+              <th>Nota</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="corpoTabela">
+            <!-- Linhas inseridas pelo JavaScript -->
+          </tbody>
+        </table>
+        <p id="vazio" class="vazio oculto">Nenhuma obra encontrada.</p>
+        <p id="carregando" class="vazio">Carregando...</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Programação para Internet II — IFTM Campus Ituiutaba</p>
+  </footer>
+
+  <!-- A ordem importa: config.js define as constantes usadas em app.js -->
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
