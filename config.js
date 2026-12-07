@@ -7,8 +7,8 @@
 // nunca coloque aqui a chave "service_role".
 // =============================================================
 
-const SUPABASE_URL = "https://SEU-PROJETO.supabase.co";
-const SUPABASE_KEY = "SUA-CHAVE-ANON-AQUI";
+const SUPABASE_URL = "https://oumgwizsrobhambxdakr.supabase.co";
+const SUPABASE_KEY = "sb_publishable_AeOFxQ8xNxIh14qi9CJFPw_aF0U2Txv";
 
 // Nome da tabela criada no Supabase
 const TABELA = "livros";
